@@ -1,0 +1,12 @@
+Host boxjump
+  HostName 5.161.250.43
+  User root
+  IdentityFile /home/hatch/.ssh/id_ed25519
+  UserKnownHostsFile /home/hatch/.ssh/known_hosts
+  ProxyCommand python3 /home/hatch/workspace/bin/ssh-via-proxy.py %h %p
+Host pink2
+  HostName 100.65.238.47
+  User bobbi
+  IdentityFile /home/hatch/.ssh/id_ed25519
+  UserKnownHostsFile /home/hatch/.ssh/known_hosts
+  ProxyJump boxjump

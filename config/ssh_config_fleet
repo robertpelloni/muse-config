@@ -1,0 +1,67 @@
+# Fleet SSH config — pink & laptop via the Hetzner box (ProxyJump).
+#
+# WHY: the direct proxy route to pink (100.65.238.47) hangs up during the
+# egress proxy's CONNECT from several lane environments, while the route to
+# the Hetzner box (100.111.192.42) is reliable everywhere. These stanzas make
+# the box the jump host: your only proxy leg is to the box, and the box ->
+# pink/laptop leg rides the tailnet between the two machines. SSH auth to
+# pink/laptop stays end-to-end from your machine (the box only forwards
+# bytes; no key material ever goes to the box).
+#
+# USAGE:
+#   ssh -F /home/hatch/workspace/system/ssh_config_fleet pink "hostname"
+#   ssh -F /home/hatch/workspace/system/ssh_config_fleet laptop "hostname"
+#   scp -F /home/hatch/workspace/system/ssh_config_fleet -O localfile pink:C:/Users/bobbi/work/
+#
+# Full recipe + troubleshooting: ssh-fleet-access.md in this same folder.
+# The key referenced below is the one already in your environment
+# (~/.ssh/id_ed25519). Do not copy it anywhere; if it is missing in your
+# environment, report that instead of fetching it from somewhere.
+
+Host hetzner
+    HostName 100.111.192.42
+    User root
+    IdentityFile /home/hatch/.ssh/id_ed25519
+    UserKnownHostsFile /home/hatch/.ssh/known_hosts
+    ProxyCommand python3 /home/hatch/workspace/scripts/ts-proxy.py %h %p
+    ConnectTimeout 30
+    ServerAliveInterval 15
+
+Host pink
+    HostName 100.65.238.47
+    User bobbi
+    IdentityFile /home/hatch/.ssh/id_ed25519
+    UserKnownHostsFile /home/hatch/.ssh/known_hosts
+    ProxyJump hetzner
+    ConnectTimeout 30
+    ServerAliveInterval 15
+
+Host laptop
+    HostName 100.93.218.34
+    User bobbi
+    IdentityFile /home/hatch/.ssh/id_ed25519
+    UserKnownHostsFile /home/hatch/.ssh/known_hosts
+    ProxyJump hetzner
+    ConnectTimeout 30
+    ServerAliveInterval 15
+
+# Direct-route fallbacks (no jump). These work from the main environment but
+# are the exact route that fails during CONNECT from several lane
+# environments — use them only to A/B-test your own environment.
+Host pink-direct
+    HostName 100.65.238.47
+    User bobbi
+    IdentityFile /home/hatch/.ssh/id_ed25519
+    UserKnownHostsFile /home/hatch/.ssh/known_hosts
+    ProxyCommand python3 /home/hatch/workspace/scripts/ts-proxy.py %h %p
+    ConnectTimeout 30
+    ServerAliveInterval 15
+
+Host laptop-direct
+    HostName 100.93.218.34
+    User bobbi
+    IdentityFile /home/hatch/.ssh/id_ed25519
+    UserKnownHostsFile /home/hatch/.ssh/known_hosts
+    ProxyCommand python3 /home/hatch/workspace/scripts/ts-proxy.py %h %p
+    ConnectTimeout 30
+    ServerAliveInterval 15

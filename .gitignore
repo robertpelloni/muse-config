@@ -1,0 +1,42 @@
+# === SECRETS — never commit values, keys, or credential files ===
+.env
+.env.*
+!.env.example
+*.env
+*secret*
+*credential*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ecdsa
+id_dsa
+!id_*.pub
+*.token
+token*.json
+*cookies*.json
+client_secrets.json
+.kube/
+.aws/
+.gnupg/
+.netrc
+
+# === Runtime / build junk ===
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# === OS junk ===
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
