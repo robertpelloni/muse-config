@@ -27,6 +27,12 @@ Initial build: 2026-12-17, from the Muse VM's `~/workspace/system/`.
 - `sync.sh` — bash backup/sync script, dry-run by default.
 - `sync.ps1` — PowerShell twin for pink/laptop.
 
+### `env-helper/` (added 2026-12-17, Robert's approval of the injector design)
+- `bw-env.ps1` — Windows helper: pulls values from Bitwarden into the calling session's process environment. Prints names/results only.
+- `bw-env.sh` — bash twin: `export` lines to stdout for `eval`, plus a values-free `--check` mode.
+- `names.map` — env-name → Bitwarden-item-name mapping. Names only.
+- `README.md` — the design, per-machine setup, usage, and honest limits.
+
 ## Deliberately excluded
 
 | Item | Why |

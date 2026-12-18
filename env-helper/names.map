@@ -1,0 +1,22 @@
+# names.map — env-helper name mapping. NAMES ONLY, never values.
+#
+# Format:  ENV_NAME=Bitwarden item name
+# The left side is the environment variable to set in the calling session.
+# The right side is the NAME of the Bitwarden vault item whose login
+# password field holds the value. Rename the right side to match the item
+# names Robert actually used in Bitwarden; the convention in this repo is
+# that the item is named exactly like the variable.
+#
+# Lines starting with # and blank lines are ignored by both helpers.
+# Derived from ../.env.example and ../SECRETS-INDEX.md (2026-12-17).
+
+GITHUB_PAT=GITHUB_PAT
+XIAOMI_MIMO_API_KEY=XIAOMI_MIMO_API_KEY
+HUGGINGFACE_TOKEN=HUGGINGFACE_TOKEN
+GITLAB_PAT=GITLAB_PAT
+
+# RESTREAM_API_KEY is intentionally NOT mapped: per SECRETS-INDEX.md the
+# live Restream connection is OAuth2 (Muse Secure Vault connection
+# "custom.restream") and no raw API key exists to fetch. If Robert ever
+# stores a raw Restream key as a Bitwarden login item, add the line:
+# RESTREAM_API_KEY=RESTREAM_API_KEY

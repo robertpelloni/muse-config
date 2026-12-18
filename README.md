@@ -28,6 +28,7 @@ not in commit messages, not in issues. Ever.
 | `MANIFEST.md` | What was included in this repo, what was deliberately excluded, and why. |
 | `config/` | Non-secret system files: fleet SSH configs, fleet access doc, policy docs, and small fleet utility scripts. |
 | `sync/` | Backup/sync scripts that pull a machine's standard files into this layout and push. **Dry-run by default.** |
+| `env-helper/` | Bitwarden env injectors (`bw-env.ps1` / `bw-env.sh` + `names.map`): pull values from Bitwarden into a live session's environment at runtime. Values never touch a file. See `env-helper/README.md`. |
 
 ## Bringing a new machine up standard
 
@@ -37,9 +38,12 @@ not in commit messages, not in issues. Ever.
    `config/ssh-fleet-access.md` for the fleet route (ProxyJump via the
    Hetzner box; never copy key material between machines — each machine
    has its own `~/.ssh/id_ed25519`).
-3. Copy `.env.example` to `.env` wherever a project expects one, and fill
-   each value **from Bitwarden by hand**. Nothing in this repo can fill
-   them for you, by design.
+3. Where a project expects a filled `.env`, prefer **not** writing one:
+   run `env-helper/bw-env.ps1` (Windows) or `eval "$(env-helper/bw-env.sh)"`
+   (bash) to inject the values from Bitwarden into the session's
+   environment at runtime. If a file is genuinely unavoidable, copy
+   `.env.example` to `.env` and fill each value **from Bitwarden by
+   hand** — and never commit the result.
 4. Run `sync/sync.sh --dry-run` (or `sync\sync.ps1 -DryRun`) to see how
    the machine's current standard files differ from the repo; run it
    without the flag to reconcile.
